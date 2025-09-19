@@ -1,0 +1,143 @@
+\documentclass{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,decorations.pathreplacing}
+
+% Enhanced color scheme
+\definecolor{primary}{RGB}{30,60,110}
+\definecolor{secondary}{RGB}{180,200,230}
+\definecolor{accent}{RGB}{220,140,60}
+\definecolor{lightgray}{RGB}{245,245,245}
+
+\setbeamercolor{title}{fg=primary}
+\setbeamercolor{subtitle}{fg=primary}
+\setbeamercolor{author}{fg=black}
+\setbeamercolor{institute}{fg=primary}
+\setbeamercolor{date}{fg=black}
+\setbeamercolor{frametitle}{fg=primary}
+\setbeamercolor{structure}{fg=primary}
+\setbeamercolor{item}{fg=primary}
+\setbeamercolor{subitem}{fg=accent}
+
+% Enhanced title page background
+\setbeamertemplate{title page}{
+  \vfill
+  \centering
+  \usebeamercolor[fg]{title}\usebeamerfont{title}\inserttitle\par
+  \vskip0.25em
+  \usebeamercolor[fg]{subtitle}\usebeamerfont{subtitle}\insertsubtitle\par
+  \vskip1em
+  \usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor\par
+  \vskip0.5em
+  \usebeamercolor[fg]{institute}\usebeamerfont{institute}\insertinstitute\par
+  \vskip0.5em
+  \usebeamercolor[fg]{date}\usebeamerfont{date}\insertdate\par
+  \vfill
+}
+
+% Enhanced frametitle with decorative element
+\setbeamertemplate{frametitle}{
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[secondary,opacity=0.3] (current page.north west) rectangle ([yshift=-1.2cm]current page.north east);
+  \end{tikzpicture}
+  \vspace{0.8em}
+  \insertframetitle
+  \vspace{0.3em}
+}
+
+% Enhanced footline with gradient
+\setbeamertemplate{footline}{
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[left color=primary,right color=secondary,opacity=0.7] (current page.south west) rectangle ([yshift=0.5cm]current page.south east);
+  \end{tikzpicture}
+  \hfill
+  \raisebox{0.1cm}{\color{white}\small\insertframenumber/\inserttotalframenumber}
+  \hspace{0.3cm}
+  \vspace{0.2cm}
+}
+
+% Enhanced itemize bullets
+\setbeamertemplate{itemize item}{
+  \begin{tikzpicture}[baseline=-0.1ex]
+    \fill[primary] (0,0) circle (0.08cm);
+  \end{tikzpicture}
+}
+\setbeamertemplate{itemize subitem}{
+  \begin{tikzpicture}[baseline=-0.1ex]
+    \fill[accent] (0,0) -- (0.1,0.05) -- (0.1,-0.05) -- cycle;
+  \end{tikzpicture}
+}
+
+\title{Quantum Scientist Application}
+\subtitle{Mastercard}
+\author{Jaime Santos}
+\institute{PhD Candidate, Universidade do Minho}
+\date{September 2025}
+
+%================= Metadata =================
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+% Slide 1: Overview
+\begin{frame}{Overview}
+\begin{itemize}
+  \item PhD candidate (Quantum Computing), Univ.\ do Minho
+  \item Expertise: quantum random walks, algorithmic analysis, verification
+  \item Research focus: bridging theoretical quantum models with practical applications
+\end{itemize}
+\end{frame}
+
+% Slide 2: Education & Experience
+\begin{frame}{Education \& Experience}
+\begin{itemize}
+  \item PhD Computer Science (in progress) – Quantum Random Walks
+  \item Integrated Master Physics Engineering – Thesis on quantum walks
+ \item Researcher @ INESCTEC (Quantum Walks, Functional Programming)
+  \item Prior: Universidade de Aveiro (Hybrid Logic + interval arithmetic tooling)
+\end{itemize}
+\end{frame}
+
+% Slide 3: Selected Work & Skills
+\begin{frame}{Selected Work \& Skills}
+\begin{itemize}
+  \item Quantum Random Walks (UMinho 2021) – Masters Thesis
+  \begin{itemize}
+    \item[\textbullet] Python, Qiskit, Search Problems, Quantum Circuits
+  \end{itemize}
+  \item Quantum Walks on a Superconducting  (SBRC WQuantum 2021) 
+  \begin{itemize}
+    \item[\textbullet] Python, Qiskit, Numerical Simulation
+  \end{itemize}
+  \item Transport properties in directed quantum walks on the line (QIP 2023)
+  \begin{itemize}
+    \item[\textbullet] Graph theory, Bessel Functions, simulation
+  \end{itemize}
+  \item idDL2DL (TASE 2023) – interval syntax to differential logic tooling
+  \begin{itemize}
+    \item[\textbullet] Hybrid Logic, Formal Methods, Grpahical Interface 
+  \end{itemize}
+  \item QWAK (CPC 2025) – Quantum walk analysis kit
+  \begin{itemize}
+    \item[\textbullet] Python, Flask, MongoDB,Frontend Technologies, quantum walks, reproducible research tooling
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% Slide 4: Closing
+% \begin{frame}{Why Mastercard?}
+% \begin{itemize}
+%   \item Passionate about applying quantum computing to real-world financial problems
+%   \item Experience bridging academic research with practical implementation
+%   \item Strong foundation in both theoretical quantum mechanics and software development
+%   \item Eager to contribute to Mastercard's innovation in quantum-enhanced financial services
+% \end{itemize}
+% \end{frame}
+
+\end{document}

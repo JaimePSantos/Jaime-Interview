@@ -1,0 +1,214 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+% Page setup
+\geometry{margin=1in}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Technical Course Notes}
+\lhead{\leftmark}
+\cfoot{\thepage}
+
+% Code listing setup
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10}
+}
+
+% Custom environments
+\newtcolorbox{note}{
+    colback=blue!5!white,
+    colframe=blue!75!black,
+    title=Note
+}
+
+\newtcolorbox{important}{
+    colback=red!5!white,
+    colframe=red!75!black,
+    title=Important
+}
+
+\title{Technical Course Notes}
+\author{Jaime}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% Course 1
+\section{Get starterd with azure quantum}
+\subsection{What is quantum computing?}
+\subsubsection{Quantum systems grow exponentially}
+% Your notes here
+\begin{itemize}
+    \item A classical state of 40 possible permutations is only one of 
+          the $2^40$ possible states, and requires only 40 bits to describe 
+          the system
+    \item A quantum state can be in a combination of all $2^40$ states. 
+    \item A classical computer then needs to store all the $2^40$ states, 
+          while a quantum one would only rquire 40 qubits.
+    \item The memory required to store quantum states grows exponentially 
+          in a classical computer.
+\end{itemize}
+
+\subsubsection{The five criteria for a quantum computer}
+% Your notes here
+\begin{itemize}
+    \item Scalable.
+    \item Initializable: We should be able to efficiently set up our 
+          initial state.
+    \item Resilient to noise and decoherence.
+    \item Universal: It should be able to decompose any operation into a 
+          sequence of universal operations.
+    \item Reliable: It should measure the qubits accurately and 
+          consistently.
+\end{itemize}
+
+
+\subsection{What is Azure Quantum?}
+\subsubsection{Quantum programming with the Azure Quantum Development 
+                Kit}
+\textbf{Benefits}
+\begin{itemize}
+    \item Abstract qubits that are mapped to physical qubits by the 
+          compiler and runtime handle.
+    \item Performs classical and quantum operations.
+    \item 
+\end{itemize}
+% Your notes here
+
+\subsubsection{Resource estimation with Azure Quantum}
+% Your notes here
+\begin{itemize}
+    \item The Azure Quantum Resource Estimator facilitates architectural 
+          decisions and compare qubit technologies and resources to run an 
+          algorithm in a different platform
+    \item This is useful since in the NISQ era every optimization counts. 
+          Knowing the number of qubits, quantum gates and total processing 
+          time for example, allows you to make an informed decision on 
+          which quantum platform to run your algorithm.
+\end{itemize}
+
+\subsection{Uses and applications of quantum computing}
+\subsubsection{What problems can quantum computers solve?}
+% Your notes here
+\begin{itemize}
+    \item Quantum computers expand the class of problems we can solve 
+          efficiently.
+    \item They are called \textbf{bounded-error quantum polynomial} problems.
+\end{itemize}
+
+\subsubsection{Quantum simulation}
+% Your notes here
+\begin{itemize}
+    \item Since qubits are quantum systems themselves, they are better 
+          suited for quantum simulation such as molecules.
+    \item Examples include photosynthesis, superconductivity and complex 
+          molecular formation.
+\end{itemize}
+
+\subsubsection{Resource estimation}
+% Your notes here
+\textbf{The azure resource estimator answers the following 
+         questions:}
+\begin{itemize}
+    \item How many physical logical qubits are required.
+    \item What type of qubit.
+    \item How long does the program take to run.
+    \item Comparison between different qubit technologies.
+\end{itemize}
+
+
+\section{Random Notes}
+\subsection{Core OOP}
+\subsubsection{Building Blocks}
+\begin{itemize}
+    \item A class is like a blueprint (for a Car, BankAccount, etc)
+    \item An object is the actual thing you create from the blueprint (myCar, yourCar). It is also called an instance of a class.
+    \item Properties/attributes are the data fields inside the object (color, balance, name). They describe the state.
+    \item Methods are the actions an ojbect can perform, defined inside the class.
+    \item A function is a general block of reusable code, when defined inside a class and tied to an object, we call it a method.
+    \item \textbf{Constructor}: Special method that runs when you create a new object, setting up its initial state. The self keyword represents the current object inside its class.
+    \item 
+\end{itemize}
+\subsubsection{Higher level Ideas}
+\begin{itemize}
+    \item \textbf{Encapsulation}: In code, we keep raw data relatively 
+          private, and expose only a small set of safe operations to the 
+          API. For example, the money inside a bank account (state) 
+          shouldnt be accessed directly, instead we use withdraw and 
+          deposit methods. This way, interactions are mediated by public 
+          methods, enhancing data integrity, security and code 
+          organization by hiding internal details.
+    \item \textbf{Abstraction}: Its the process of hiding complex 
+          internal details and showing only essential features of an 
+          object to the user and other programs. For example, when you 
+          use a TV remote, we dont care how infrared works, we only need 
+          power, volume, channel, etc. We can swap the brand of the 
+          remote and the shape of the remote still makes sense. It allows 
+          users to interact with complex systems by simplifying the view.
+    \item \textbf{Inheritance}: Principle by which a class (the child or 
+          subclass) derives attributes and behaviors from another class 
+          (parent or base class). Expresses a is-a relationship: A circle 
+          is a Shape, a salesperson is an Employee. This creates a 
+          hierarchy of classes where common features live in the parent, 
+          and specialized ones in the children. For example, we can have 
+          the Shape base class which defines generic methods for area and 
+          perimeter, but each subclass such as Rectangle, Circle or 
+          Triangle implement those methods specifically.
+    \item \textbf{Polymorphism}: Principle that allows a single interface 
+          or method name to be used with objects of different classes, 
+          with each class providing its own implementation. You can call 
+          the same method on different types of objects, and get behavior 
+          appropriate to each type. For example, a draw method defined for 
+          all Shape objects will draw a Circle when called in that 
+          context, or a Rectangle if we want a different Shape.
+    \item \textbf{Composition vs Inheritance}: Composition is the practice 
+          of assembling complex objects by combining smaller, independent 
+          components. For example, a Car has an engine, wheels, and seats. 
+          We build the Car by composing it from these parts, rather than 
+          making it inherit from Engine or Wheel. Inheritance, on the 
+          other hand, defines a parent-child hierarchy based on a is-a 
+          relationship: a car is a vehicle.
+
+\end{itemize}
+
+% Course 2
+\section{Course Name 2}
+\subsection{Module 2.1: Getting Started}
+\subsubsection{Topic 2.1.1: Setup}
+% Your notes here
+
+\subsubsection{Topic 2.1.2: Configuration}
+% Your notes here
+
+\subsection{Module 2.2: Deep Dive}
+\subsubsection{Topic 2.2.1: Theory}
+% Your notes here
+
+\subsubsection{Topic 2.2.2: Practice}
+% Your notes here
+
+% Course 3 (Template for additional courses)
+
+% Your notes here
+
+% Add more courses as needed...
+
+\end{document}
