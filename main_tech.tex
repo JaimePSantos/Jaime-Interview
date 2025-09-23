@@ -52,19 +52,310 @@
 \newpage
 
 % Course 1
-\section{Get starterd with azure quantum}
+\section{QWAK}
+\begin{itemize}
+      \item QWAK is  an object oriented python package for simulation of continuous time quantum walks. We designed the package by breaking down the schrodinger
+      equation for this system into smaller components, such as a State, an Operator, Probability Distribution, etc, and then using a controller class
+      that brings these components together into an easy to use class.
+      \item Since we are mostly dealing with matrix operations, we also provided a GPU accelerated option using the CuPy Python package.
+      \item Furthermore, we  created a full stack graphical interface that uses flask (for the user requests) and javascript to run and present the quantum walk simulations, and mongodb to 
+      store the objects and results of the simulations. 
+      \item When the Database was implemented, we decided to make the application stateless, meaning that each user request is independent of previous requests and an object is either called or
+      stored in the database and then released from memory/
+      \item We used git and github through all of the project for version control, as well as anaconda and pyenv for environment management in order to better manage dependencies and changes to dependencies.
+      \item Additionally, we used github pages to store the documentation generated with sphinx.
+\end{itemize}
+
+\section{Quantum Walks in a Superconducting Quantum Computer}
+\begin{itemize}
+      \item Here, we implemented continuous time quantum walks in IBM's superconducting quantum computers.
+      \item We generalized an approach to the quantum walk where we use the quantum fourier transform to generate Qiskit circuits for any circulant graph.
+      \item In order to run the circuits in IBM's NISQ computers, we also used an approximate quantum fourier transform so that we can reduce noise at the expense of state fidelity.
+\end{itemize}
+
+\section{idDL2DL – Interval syntax to dL}
+\begin{itemize}
+      \item I was also involved in a non-quantum conference paper, where we created a Python parser and translator for translating interval dynamic logic formulas to 
+      differential dynamic logic formulas, which is a useful framework for hybrid discrete/continuous systems.
+      \item The parser and translator were build from the ground up, similar in some aspects to small programming languages, but instead of evaluating the statements we translate them.
+      \item We also included a simple graphical interface using python's TKinter.
+\end{itemize}
+
+
+
+\section{Quantum Computing Questions}
+\subsection{What is a qubit, and how does it differ from a classical bit?}
+A qubit is the quantum analogue of a bit. While a bit can be in either state 0 or 1, for example, a qubit can take on the value of 0, 1 or any combination of both states at 
+once until measured.
+
+\subsection{Can you explain the concept of superposition in your own words? What does it allow a quantum computerto do?}
+Superposition is a quantum phenomenon where a particle exists in multiple states at the same time. A good analogy would be a coin in a table versus a coin flipping in the air. A classical bit
+is like a coin lying flat, its either 0 or 1. A qubit in superposition is like a spinning coin, until we catch the coin and look at it, its in a combination of heads or tails. The big advantage
+is that in the quantum case we can perform operations before catching the coin that result in very interesting behaviors.
+
+\subsection{What is quantum entanglement, and why is it important in quantum computing?}
+Entanglement is a quantum phenomenon where qubits become correlated in such a way that their states are linked over great distances, and the measurement of one qubit 
+instantly influences the state of the other.\par
+Imagine you own a pair of gloves, and you put them in a box and ship them to two far away friends. Before opening the box neither friend knows which glove is inside their box. However, 
+once one of the friends opens the box and sees they have the right hand glove for example, they instantly know that the other friend got the left handed glove.\par
+With classical gloves,the handedness was fixed all along and you just didnt know it. With quantum gloves, however, the handedness isnt determined until the very moment of measurement. This results in non 
+classical correlations, as was shown in experiments by Bell.
+
+\subsection{How do quantum computers leverage superposition and entanglement to outperform classical computers for certain problems?}
+Quantum computers harness superposition and entangle to process information in fundamentally new ways. With superposition, a set of qubits can represent an exponential number of states.
+For example, 8 qubits can represent 256 possible 8 bit values, whereas 8 classical bits can only hold 1 of those values.\par
+ This does not mean that we have access to all 256 states, since we only get 1
+state after measurement, but it means that sometimes we can perform operations that leverage that superposition in order to get the single result we are interested in faster than classical algorithms.
+
+\subsection{What is Shor’s algorithm, and what implications does it have for cryptography?}
+SHors algorithm factors large integers very efficiently (in polynomial time) on a quantum computer. It can find the prime factors of a large composite number exponentially faster than the best classical methods.\par
+The implication for cryptography is that current infrastructure relies on cryptographic systems like RSA, which relies on the assumption that factoring large numbers is infeasible.\par
+This is why there is a global effort to develop post-quantum cryptographic algorithms that can replace algorithms broken by shor.
+
+\subsection{How does measurement affect a qubit’s state? What happens when you measure a qubit in
+superposition?}
+Measurement forces the collapse of a wave function associated with a quantum state, into a definite classical outcome.
+
+\subsection{What is the Bloch sphere and what does it represent?}
+The bloch sphere is a gemoetric representation of a single qubits state. Its depicted as a unit sphere where any point on the sphere corresponds to a possible pure state of a qubit, and the different axis
+correspond to different basis of measurement.
+
+
+
+\section{Cryptography Questions}
+\subsection{What do we mean by “quantum-safe” or “post-quantum” cryptography?}
+Post quantum cryptography refers to cryptographic algorithms that are believed to be secure against attacks by quantum computers.\par
+They are very important since today's common public-key cryptography, like RSA, would be broken by a quantum computer running Shors algorithm.\par
+Post quantum cryptography aims to replace those with new mathematical problems that neither qunatum nor classical computers can solve efficiently. 
+There are already a number of proposal that are believed to be quantum safe.
+
+\subsection{How do symmetric encryption algorithms differ from asymmetric algorithms (public-key cryptography) in
+terms of key usage?}
+Symmetric encryption uses the same key for encryption and decryption. This means the sender and receiver must share a secret key beforehand. \par
+Symmetric algorithms are generally very fast and good for bulk data encryption, but the challenge is how to securely share the secret key between parties initially.
+
+Asymmetric cryptography on the other hand uses a key pair: a public key and a private key. The public key can be widely shared and is used for encryption, while the private key is kept secret
+by the owner and is used for decryption. If Alice wants to send a secret message to Bob, Bob gives his public key to alice. ALice then uses this key to encrpyt this message, which can only be
+decrypted using Bob's private key. This solves the key distribution problem.\par
+Asymmetric algorithms, like RSA, are generally much slower than symmetric ones.\par
+The big advantage for quantum is here, since RSA is asymmetric.
+
+\subsection{What is a cryptographic hash function and what are some of its uses in security?}
+A cryptographic hash function is a one-way function that takes an input and produces a fixed length output, usually called an hash or digest. Its easy to compute the digest for a given input,
+but infeasible to invert. Also a small change to the input should drastically change the output (alavanche effect), and it should be collision resistant.
+
+\subsection{Why would a large-scale quantum computer pose a threat to current public-key cryptographic systems?}
+Because Shors algorithm, when ran in a sufficiently large quantum computer, can efficiently solve the mathmetical problems underpinning most current public-key cryptograph, 
+namely RSA and elliptic curve cryptography.\par
+Shors algorithm can factor large composite numbers in polynomial time, which means an attacker could decrypt RSA-encrypted messages without the private key (by computing it themselves).
+
+\subsection{What impact does Grover’s algorithm have on symmetric encryption and hashing? Is it as severe as Shor’s
+algorithm?}
+Grover's algorithm provides quadratic speedup in brute-force search problem, which has implications for symmetric ciphers and hash functions. However, since the speedup is only quadratic,
+it requires only that our current parameters are increased and not all out replaced as with Shor's algorithm.
+
+\subsection{Which current cryptographic algorithms are considered most vulnerable in a future with quantum
+computers?}
+The most vulnerable algorithms are the widely used public-key (asymmetric) cryptography systems that rely on factoring or discrete logarithms.\par
+By contrast, symmetric algorithms and hash functions, are not outright broken, but require key-length doubling to mitigate Grover's algorithm.
+
+\subsection{What is quantum key distribution (QKD) and how is it different from post-quantum cryptographic
+algorithms?}
+Quantum key distribution is a method of establishing encryption keys between two parties by using quantum physics.\par
+In essence QKD is a hardware based solution by levaraging QM to distribute keys securely, whereas post-quantum cryptography refers to new software-based algorithms that run on classical machines but withstand
+quantum attacks.
+
+
+\section{Mathematical Optimization}
+
+\subsection{What is mathematical optimization and an objective function?}
+Mathematical Optimization aims to find the ideal inputs for specific problems, and the objective function describes the mathematical relationship between 
+input variables and the result we are trying to optimize.
+
+\subsection{What is linear programming, and how does it differ from nonlinear programming?}
+Linear programming is an optimization approach with a linear objective function and linear constraints. LP problems are convex and have a single global optimum which allows efficient solution methods.\par
+Nonlinear programming permits at least one non linear objective or constraint, can be non convex, potentially with multiple local optima, making them harder to solve.
+
+\subsection{What is a convex optimization problem, and why are convex problems easier to solve than non-
+convex ones?}
+An optimization problem is convex if the objective function is convex. In convex optimization, any local minimum is also the global minimum, which greatly simplifies the problem.\par
+Non convex problems may have numerous local minima or maxima, so an algorithm might converge to a suboptimal point.
+
+\subsection{What is the difference between a global optimum and a local optimum in an optimization problem?}
+A global optimum is the absolute best solution over the entire region of an optimization problem. A local optimum is the best solution only within a neighboring region of the solution.
+
+
+\section{Quantum Optimization}
+
+\subsection{What is quantum optimization?}
+Uses quantum principles to solve optimizations problems, leveraging quantum parallelism, superposition and entanglement toexplore solution spaces more efficiently.
+
+\subsection{What are the main approaches?}
+Quantum Annealing: Physical process that finds low energy states of a system, corresponding to optimial or near optimal solutions.\par
+Gate Based Algorhtims: Such as QAOA and VQE, which use parameterized circuits and classical optimizers in hybrid loops.
+
+\subsection*{QAOA (Quantum Approximate Optimization Algorithm)}
+\begin{itemize}
+  \item \textbf{What it is:} A hybrid quantum-classical algorithm for solving combinatorial optimization problems.
+  \item \textbf{How it works:}
+    \begin{enumerate}
+      \item Encode the optimization problem into a Hamiltonian (energy function).
+      \item Prepare a parameterized quantum circuit alternating between ``problem'' and ``mixing'' operators.
+      \item Use a classical optimizer to tune the parameters to minimize energy.
+    \end{enumerate}
+  \item \textbf{Why important:} It finds approximate solutions to hard optimization problems and is one of the leading candidates for near-term quantum advantage.
+\end{itemize}
+
+\subsection*{VQE (Variational Quantum Eigensolver)}
+\begin{itemize}
+  \item \textbf{What it is:} A hybrid algorithm originally designed to find ground state energies of molecules, but also useful in optimization.
+  \item \textbf{How it works:}
+    \begin{enumerate}
+      \item Prepare a parameterized quantum circuit to represent a possible solution.
+      \item Measure the expectation value of the Hamiltonian (the ``energy'').
+      \item A classical optimizer updates parameters to minimize the energy.
+    \end{enumerate}
+  \item \textbf{Why important:} VQE is flexible and works well on NISQ devices (today’s noisy quantum hardware).
+\end{itemize}
+
+\subsection*{Quantum Annealing}
+\begin{itemize}
+  \item \textbf{What it is:} A physical process (used in D-Wave machines) that slowly evolves a quantum system from an easy-to-prepare state to one encoding the optimization problem.
+  \item \textbf{How it works:} The system ``anneals'' into its lowest-energy state, which corresponds to an optimal (or near-optimal) solution.
+  \item \textbf{Why important:} Specialized hardware already exists and has been applied to logistics, finance, and scheduling.
+\end{itemize}
+
+\section{Machine Learning}
+
+\subsection{What is the difference between supervised and unsupervised machine learning?}
+The key difference is whether the data is laballed. Supervised learning uses labeled data - each training example comes with a target output and the model learns to predict these outputs for new inputs.\par\
+Unsupervised learning, uses unlabeled data and tries to find patterns without predifined labels.
+
+\subsection{What is the difference between model parameters and hyperparameters in machine learning?}
+Model parameters are the internal variables of the model that ar learned from the training data.\par
+Hyperparamters, on the other hand, are settings or configurations external to the model that are set before
+training and control the learning process.
+
+\subsection{What is deep learning and how does it differ from traditional machine learning?}
+Deep learning is a subset of machine learning based on artificial neural networks with many layers.\par
+Deep learning is particularly effective for tasks with large, complex datasets and benefits from GPU acceleration.
+
+\subsection{What is reinforcement learning, and how is it different from supervised learning?}
+Reinforcement learning is a paradigm where an agernt learns to interact with an environment by taking actions, receiving rewards or pnealties, 
+and adjusting its strategy to maximize the reward.
+
+
+
+\section{Git}
+\begin{itemize}
+      \item \textbf{git status} -- Show the state of the working directory and staging area.
+      \item \textbf{git add <file>} -- Stage file(s) to be included in the next commit.
+      \item \textbf{git commit -m "message"} -- Save staged changes to history with a message.
+      \item \textbf{git branch} -- List, create, or delete branches.
+      \item \textbf{git checkout <branch>} -- Switch to another branch.
+      \item \textbf{git merge <branch>} -- Merge another branch into the current one.
+      \item \textbf{git rebase <branch>} -- Reapply commits from the current branch on top of another.
+      \item \textbf{git remote -v} -- List remote connections.
+      \item \textbf{git fetch} -- Download changes from a remote but don’t merge them.
+      \item \textbf{git pull} -- Fetch and then merge changes from a remote branch.
+      \item \textbf{git push} -- Upload local commits to a remote repository.
+      \item \textbf{git diff} -- Show changes between commits, working directory, and staging area.
+      \item \textbf{git reset <file>} -- Unstage a file but keep working copy changes.
+      \item \textbf{git checkout -- <file>} -- Discard changes in the working directory for a file.
+      \item \textbf{git revert <commit>} -- Create a new commit that undoes a previous commit.
+      \item \textbf{git stash} -- Save changes temporarily without committing.
+      \item \textbf{git blame <file>} -- Show who last modified each line of a file.
+\end{itemize}
+\textbf{Rebase to rewrite your own local history so it’s clean and linear before you share it.}\par
+\textbf{Merge to combine histories when integrating branches that others may already have or when you want to preserve the true timeline.}
+
+
+
+\section{Random Notes}
+\subsection{Core OOP}
+\subsubsection{Building Blocks}
+\begin{itemize}
+    \item A class is like a blueprint (for a Car, BankAccount, etc).
+    \item An object is the actual thing you create from the blueprint
+          (myCar, yourCar). It is also called an instance of a class.
+    \item Properties/attributes are the data fields inside the object
+          (color, balance, name). They describe the state.
+    \item Methods are the actions an object can perform, defined inside
+          the class.
+    \item A function is a general block of reusable code. When defined
+          inside a class and tied to an object, we call it a method.
+    \item \textbf{Constructor}: Special method that runs when you
+          create a new object, setting up its initial state. The
+          \texttt{self} keyword represents the current object inside its
+          class.
+    \item If we have a function such as $P = 40q - 0.5q^2$ where we
+          want to find the value of $q$ that maximizes the $P$ value, we
+          can plot it in Python and eyeball the best value of $q$.
+    \item However, we can do it more rigorously by brute force. For
+          example, we could get the maximum value of $P$ from our
+          equation, then iterate through the $q$ indexes that correspond
+          to that maximum profit.
+    \item The setback of exhaustively searching all the solution space
+          is that it does not scale well with more complex problems.
+\end{itemize}
+
+\subsubsection{Higher level Ideas}
+\begin{itemize}
+    \item \textbf{Encapsulation}: In code, we keep raw data relatively
+          private, and expose only a small set of safe operations to the
+          API\@. For example, the money inside a bank account (state)
+          shouldn't be accessed directly. Instead, we use withdraw and
+          deposit methods. This way, interactions are mediated by public
+          methods, enhancing data integrity, security, and code
+          organization by hiding internal details.
+    \item \textbf{Abstraction}: It's the process of hiding complex
+          internal details and showing only essential features of an
+          object to the user and other programs. For example, when you
+          use a TV remote, we don't care how infrared works; we only
+          need power, volume, channel, etc. We can swap the brand of the
+          remote, and the shape of the remote still makes sense. It
+          allows users to interact with complex systems by simplifying
+          the view.
+    \item \textbf{Inheritance}: Principle by which a class (the child
+          or subclass) derives attributes and behaviors from another
+          class (parent or base class). Expresses an is-a relationship:
+          A circle is a Shape, a salesperson is an Employee. This
+          creates a hierarchy of classes where common features live in
+          the parent, and specialized ones in the children. For example,
+          we can have the Shape base class which defines generic methods
+          for area and perimeter, but each subclass such as Rectangle,
+          Circle, or Triangle implements those methods specifically.
+    \item \textbf{Polymorphism}: Principle that allows a single
+          interface or method name to be used with objects of different
+          classes, with each class providing its own implementation. You
+          can call the same method on different types of objects and get
+          behavior appropriate to each type. For example, a draw method
+          defined for all Shape objects will draw a Circle when called
+          in that context, or a Rectangle if we want a different Shape.
+    \item \textbf{Composition vs Inheritance}: Composition is the
+          practice of assembling complex objects by combining smaller,
+          independent components. For example, a Car has an engine,
+          wheels, and seats. We build the Car by composing it from these
+          parts, rather than making it inherit from Engine or Wheel.
+          Inheritance, on the other hand, defines a parent-child
+          hierarchy based on an is-a relationship: a car is a vehicle.
+\end{itemize}
+
+
+
+\section{Get started with Azure Quantum}
 \subsection{What is quantum computing?}
 \subsubsection{Quantum systems grow exponentially}
 % Your notes here
 \begin{itemize}
     \item A classical state of 40 possible permutations is only one of 
-          the $2^40$ possible states, and requires only 40 bits to describe 
-          the system
-    \item A quantum state can be in a combination of all $2^40$ states. 
-    \item A classical computer then needs to store all the $2^40$ states, 
-          while a quantum one would only rquire 40 qubits.
-    \item The memory required to store quantum states grows exponentially 
-          in a classical computer.
+          the $2^{40}$ possible states, and requires only 40 bits to 
+          describe the system.
+    \item A quantum state can be in a combination of all $2^{40}$ states. 
+    \item A classical computer then needs to store all the $2^{40}$ 
+          states, while a quantum one would only require 40 qubits.
+    \item The memory required to store quantum states grows 
+          exponentially in a classical computer.
 \end{itemize}
 
 \subsubsection{The five criteria for a quantum computer}
@@ -74,58 +365,58 @@
     \item Initializable: We should be able to efficiently set up our 
           initial state.
     \item Resilient to noise and decoherence.
-    \item Universal: It should be able to decompose any operation into a 
-          sequence of universal operations.
+    \item Universal: It should be able to decompose any operation into 
+          a sequence of universal operations.
     \item Reliable: It should measure the qubits accurately and 
           consistently.
 \end{itemize}
 
-
 \subsection{What is Azure Quantum?}
-\subsubsection{Quantum programming with the Azure Quantum Development 
-                Kit}
+\subsubsection{Quantum programming with the Azure Quantum 
+                Development Kit}
 \textbf{Benefits}
 \begin{itemize}
-    \item Abstract qubits that are mapped to physical qubits by the 
+    \item Abstract qubits that are mapped to physical qubits by the
           compiler and runtime handle.
     \item Performs classical and quantum operations.
-    \item 
 \end{itemize}
 % Your notes here
 
 \subsubsection{Resource estimation with Azure Quantum}
 % Your notes here
 \begin{itemize}
-    \item The Azure Quantum Resource Estimator facilitates architectural 
-          decisions and compare qubit technologies and resources to run an 
-          algorithm in a different platform
-    \item This is useful since in the NISQ era every optimization counts. 
-          Knowing the number of qubits, quantum gates and total processing 
-          time for example, allows you to make an informed decision on 
-          which quantum platform to run your algorithm.
+    \item The Azure Quantum Resource Estimator facilitates
+          architectural decisions and compares qubit technologies and
+          resources to run an algorithm on a different platform.
+    \item This is useful since in the NISQ era every optimization
+          counts. Knowing the number of qubits, quantum gates, and
+          total processing time, for example, allows you to make an
+          informed decision on which quantum platform to run your
+          algorithm.
 \end{itemize}
 
 \subsection{Uses and applications of quantum computing}
 \subsubsection{What problems can quantum computers solve?}
 % Your notes here
 \begin{itemize}
-    \item Quantum computers expand the class of problems we can solve 
+    \item Quantum computers expand the class of problems we can solve
           efficiently.
-    \item They are called \textbf{bounded-error quantum polynomial} problems.
+    \item They are called \textbf{bounded-error quantum polynomial}
+          problems.
 \end{itemize}
 
 \subsubsection{Quantum simulation}
 % Your notes here
 \begin{itemize}
-    \item Since qubits are quantum systems themselves, they are better 
+    \item Since qubits are quantum systems themselves, they are better
           suited for quantum simulation such as molecules.
-    \item Examples include photosynthesis, superconductivity and complex 
-          molecular formation.
+    \item Examples include photosynthesis, superconductivity, and
+          complex molecular formation.
 \end{itemize}
 
 \subsubsection{Resource estimation}
 % Your notes here
-\textbf{The azure resource estimator answers the following 
+\textbf{The Azure resource estimator answers the following
          questions:}
 \begin{itemize}
     \item How many physical logical qubits are required.
@@ -134,80 +425,288 @@
     \item Comparison between different qubit technologies.
 \end{itemize}
 
-
-\section{Random Notes}
-\subsection{Core OOP}
-\subsubsection{Building Blocks}
+\section{Introduction to mathematical optimization}
+\subsection{Getting Started}
 \begin{itemize}
-    \item A class is like a blueprint (for a Car, BankAccount, etc)
-    \item An object is the actual thing you create from the blueprint (myCar, yourCar). It is also called an instance of a class.
-    \item Properties/attributes are the data fields inside the object (color, balance, name). They describe the state.
-    \item Methods are the actions an ojbect can perform, defined inside the class.
-    \item A function is a general block of reusable code, when defined inside a class and tied to an object, we call it a method.
-    \item \textbf{Constructor}: Special method that runs when you create a new object, setting up its initial state. The self keyword represents the current object inside its class.
-    \item 
-\end{itemize}
-\subsubsection{Higher level Ideas}
-\begin{itemize}
-    \item \textbf{Encapsulation}: In code, we keep raw data relatively 
-          private, and expose only a small set of safe operations to the 
-          API. For example, the money inside a bank account (state) 
-          shouldnt be accessed directly, instead we use withdraw and 
-          deposit methods. This way, interactions are mediated by public 
-          methods, enhancing data integrity, security and code 
-          organization by hiding internal details.
-    \item \textbf{Abstraction}: Its the process of hiding complex 
-          internal details and showing only essential features of an 
-          object to the user and other programs. For example, when you 
-          use a TV remote, we dont care how infrared works, we only need 
-          power, volume, channel, etc. We can swap the brand of the 
-          remote and the shape of the remote still makes sense. It allows 
-          users to interact with complex systems by simplifying the view.
-    \item \textbf{Inheritance}: Principle by which a class (the child or 
-          subclass) derives attributes and behaviors from another class 
-          (parent or base class). Expresses a is-a relationship: A circle 
-          is a Shape, a salesperson is an Employee. This creates a 
-          hierarchy of classes where common features live in the parent, 
-          and specialized ones in the children. For example, we can have 
-          the Shape base class which defines generic methods for area and 
-          perimeter, but each subclass such as Rectangle, Circle or 
-          Triangle implement those methods specifically.
-    \item \textbf{Polymorphism}: Principle that allows a single interface 
-          or method name to be used with objects of different classes, 
-          with each class providing its own implementation. You can call 
-          the same method on different types of objects, and get behavior 
-          appropriate to each type. For example, a draw method defined for 
-          all Shape objects will draw a Circle when called in that 
-          context, or a Rectangle if we want a different Shape.
-    \item \textbf{Composition vs Inheritance}: Composition is the practice 
-          of assembling complex objects by combining smaller, independent 
-          components. For example, a Car has an engine, wheels, and seats. 
-          We build the Car by composing it from these parts, rather than 
-          making it inherit from Engine or Wheel. Inheritance, on the 
-          other hand, defines a parent-child hierarchy based on a is-a 
-          relationship: a car is a vehicle.
-
+    \item Mathematical optimization aims to find the ideal inputs for
+          specific problems.
+    \item For example, in agriculture, optimization maximizes crop
+          yields by analyzing variables such as soil conditions and
+          weather to have the best crop quantity and quality.
+    \item In the supply chain industry, optimization finds optimal
+          distribution routes by considering factors such as distance
+          and traffic to improve delivery times and reduce costs.
+    \item The \textbf{objective function} describes the mathematical
+          relationship between input variables and the result we are
+          trying to optimize.
+    \item To exhaustively search through the profits vs quantity of
+          magazines produced in Python, for example, we would first
+          calculate the profits with a predefined function, then get the
+          maximum of that function via \texttt{profits.max ()} so that we
+          know what the max profit is. After that, we calculate the
+          index corresponding to the max profit via
+          \texttt{np.argmax (profits)}, and we would get the correct
+          number of magazines to be produced.
 \end{itemize}
 
-% Course 2
-\section{Course Name 2}
-\subsection{Module 2.1: Getting Started}
-\subsubsection{Topic 2.1.1: Setup}
-% Your notes here
+\subsection{Univariate optimization}
+\begin{itemize}
+    \item It's called univariate when we have only a single variable.
+    \item We can use calculus and differentiation to calculate critical
+          points in our equations. A critical point is defined as points
+          where the derivative function is zero, meaning the slope of
+          our original function is zero.
+    \item A function might have multiple critical points, so we need to
+          figure out if a critical point is a minimum or a maximum.
+    \item We can do it visually. If our function is concave, then the
+          critical point will correspond to a maximum. If it is convex,
+          then it will correspond to a minimum.
+    \item Alternatively, we can determine if our critical point is a
+          minima or a maxima via calculus. By calculating the second
+          derivative, if the value is less than zero at the critical
+          point then it is a maxima, likewise if it is greater than zero
+          then it is a minima.
+    \item It is possible to have a second derivative with value 0 at a
+          critical point, which will be neither a minima or maxima. This
+          is called an inflection point.
+    \item In order to calculate in Python, we will first convert the
+          variable which we want to differentiate to a symbol via the
+          sympy function \texttt{symbols (q)}.
+    \item Then, after we define the function we want, for example
+          \texttt{c}, we will calculate its derivative via
+          \texttt{dc\_dq = diff (c)}.
+    \item Then, to calculate the critical point (or inflection) we just
+          need to \texttt{q\_opt=solve (dc\_dq)}.
+    \item After this, we need to calculate the second derivative in
+          order to know if it is a minima, maxima or neither. For this,
+          we define \texttt{d2c\_dq2 = diff (dc\_dq)}, and then we
+          calculate the value of the slope at that point via
+          \texttt{sol = d2c\_dq2.subs ('q',q\_opt)}. This will give a
+          negative, positive or zero value, which we then deduce whether
+          it's a minima, maxima or neither.
+\end{itemize}
 
-\subsubsection{Topic 2.1.2: Configuration}
-% Your notes here
+\subsection{Multivariate optimization}
+\begin{itemize}
+    \item In multivariate optimization, we will instead use partial
+          derivatives to figure out how the slope changes with respect
+          to each variable independently.
+    \item Here, we encounter the limits of differentiation. A function
+          might not have minima or maxima. A function might not also
+          have a derivative. A function might have a discontinuity that
+          implies no derivative.
+    \item Lastly, if a function increases or decreases indefinitely,
+          then it will not have a minima or a maxima, and cannot be
+          optimized via differentiation.
+\end{itemize}
 
-\subsection{Module 2.2: Deep Dive}
-\subsubsection{Topic 2.2.1: Theory}
-% Your notes here
+\begin{lstlisting}[language=Python, caption=Multivariate Optimization Example]
+# Define symbols K, L
+K, L = symbols('K L')
 
-\subsubsection{Topic 2.2.2: Practice}
-% Your notes here
+F = -3*K**2 + 100* K - (1/2)*L**2 + 100*L
 
-% Course 3 (Template for additional courses)
+# Derive the partial derivatives
+dF_dK = diff(F, K)
+dF_dL = diff(F, L)
 
-% Your notes here
+# Solve the equations
+crit_points = solve([dF_dK, dF_dL], (K,L))
+print(crit_points)
+\end{lstlisting}
+
+\subsection{Unconstrained optimization}
+\begin{itemize}
+    \item Unconstrained optimization is finding the maxima or minima of
+          a function that doesn't have any constraints or restrictions
+          on the input variables.
+    \item All the examples so far have been of this category, and we
+          previously used the principles of calculus to find an optimal
+          solution.
+    \item However, scipy has tools to simplify the process even more
+          and solve optimization problems using one line of code.
+\end{itemize}
+\textbf{Univariate Unconstrained optimization}
+\begin{itemize}
+    \item We can use the \texttt{minimize\_scalar} function from
+          \texttt{scipy} to find the minima of a function.
+    \item However, \texttt{scipy} doesn't have a
+          \texttt{maximize\_scalar} function, so we need to use a
+          trick. For example, we can turn the maximization of profits
+          example into a minimization problem by multiplying the
+          entire thing by $-1$.
+\end{itemize}
+
+\begin{lstlisting}[language=Python]
+from scipy.optimize import minimize_scalar
+# Define the new objective function
+def negated_function(x):
+    return (-1) * (-(x**2) + 3*x - 5)
+
+# Maximize the negated function
+result = minimize_scalar(negated_function)
+
+# Print the result
+print(f"The maximum is {result.x:.2f} in two decimals")
+\end{lstlisting}
+
+\textbf{Multivariate Unconstrained optimization}
+\begin{itemize}
+    \item For the case of multivariate, we use scipy minimize function
+    \item This function takes two parameters: the objective function
+          and an initial guess of the correct answer for the correct
+          amount of lemons and sugar in an array list.
+    \item In our example we are going to guess that the correct
+          answer is $x=1$ and $y=2$. This format tells the function
+          how many variables are in the problem.
+    \item Hessian: A matrix of all second partial derivatives.
+    \item Jacobian: Gradient for a scalar function of many variables.
+\end{itemize}
+\begin{lstlisting}[language=Python]
+from scipy.optimize import minimize
+
+def objective_function(a):
+  return (a[0] - 2)**2 + (a[1] - 3)**2 + 3 
+
+# Save your initial guess
+x0 = [1,2]
+
+# Calculate and print the minimum
+result = minimize(objective_function, x0)
+print(f"minimum is (x, y) = ({result.x[0]:.2f}, {result.x[1]:.2f}) in two decimals.")
+\end{lstlisting}
+
+\section{A practical introduction to quantum-safe cryptography}
+\subsection{Cryptographic hash functions}
+\subsubsection{Basic rationale and design of hash functions}
+\begin{itemize}
+    \item Hash Function: Any function that can be used to map data of
+          arbitrary size to fixed-sized values. The values returned by
+          a hash function are called hash values, hash codes, digests,
+          or simply hashes. The values are usually used to index a
+          fixed-size table called a hash table. The use of a hash
+          function to index a hash table is called hashing or
+          scatter-storage addressing.
+    \item Hash functions are an important component of mechanisms for
+          data authentication and integrity, such as hash-based message
+          authentication codes (HMAC) and digital signatures.
+    \item When downloading software from a remote server, an efficient
+          mechanism is needed to verify that the software has not been
+          modified since being created by the original author.
+    \item Similarly, when authenticating users of a web app, we need a
+          mechanism that doesn't involve physically storing or
+          transmitting the actual passwords, potentially compromising
+          their security.
+    \item \textbf{Cryptographic hash functions} (CHFs) address such
+          needs efficiently.
+    \item Fundamentally, a CHF takes an input (or message) of
+          arbitrary length and returns a fixed-size string of n bits as
+          output. This output is also referred to as a digest.
+    \item A useful CHF should satisfy:
+    \begin{itemize}
+        \item Uniformity: The digest produced by a CHF should be
+              distributed uniformly and should look random. It should
+              ensure the output doesn't leak any information about the
+              input.
+        \item Determinism: For a given input, a CHF must always produce
+              the same digest.
+        \item Irreversibility: A CHF is a one-way function in that,
+              given a digest, it should be infeasible to invert the
+              hashing and obtain the input.
+        \item Approximate injectivity: While CHFs are many-to-one
+              functions, they should appear to look like one-to-one
+              functions. This is achieved by combining an enormous
+              output space size with the avalanche effect, whereby tiny
+              changes in the input lead to wildly divergent digests.
+    \end{itemize}
+    \item Given this, we can validate a piece of data against the
+          original instance by comparing a digest of the data to a
+          digest of the original: If two digests match, we can be
+          confident that the data is identical to the original. If they
+          differ, we can be sure that the data was tampered with or is
+          inauthentic.
+    \item The example given by the course, SHA256, shows that a
+          difference of 1 character in the original message leads to a
+          difference of 57 characters in the digests.
+\end{itemize}
+\subsubsection{Applications of cryptographic hashing}
+\begin{itemize}
+    \item Data integrity checks
+    \item Digital signatures
+    \item Blockchain and crypto
+\end{itemize}
+\subsubsection{Security of cryptographic hashing}
+\begin{itemize}
+    \item The security of a CHF is assessed based on resistance to two
+          types of attacks:
+    \begin{itemize}
+        \item Pre-image resistance: Given a digest, it should be
+              infeasible to find the input. A good CHF is designed
+              such that a pre-image attack has no better option than
+              a brute force approach, which has a time complexity of
+              $2^n$.
+        \item Collision Resistance: Means that it's difficult to
+              find two different inputs that hash to the same
+              digest. A cryptographic hash collision occurs when two
+              inputs hash to the same digest. While collisions
+              inevitably exist given the many-to-one nature of CHFs,
+              a good CHF makes it extremely difficult to locate one
+              at will.
+        \item Hash length: Collision resistance is a harder requirement
+              than pre-image and necessitates output lengths twice
+              as long as that needed for pre-image resistance. This
+              is because a brute force attack known as the birthday
+              attack, which can be used to identify hash collisions,
+              has time complexity $2^{0.5n}$
+    \end{itemize}
+\end{itemize}
+\subsubsection{Quantum risks to traditional cryptographic hashing}
+The primary quantum threat to cryptographic hashing is posed by brute
+force attacks.
+\begin{itemize}
+    \item \textbf{Grover's Algorithm}: For an unstructured search
+          context, this algorithm can provide a quadratic speedup using
+          a technique known as \textit{quantum amplitude estimation},
+          reducing the time complexity of a pre-image attack to
+          $2^{0.5n}$.
+    \begin{itemize}
+        \item In practical terms, this means that a 256-bit CHF, which
+              is considered secure against pre-image attacks by
+              classical computers, would provide the same level of
+              security as a 128-bit CHF when faced against a quantum
+              computer.
+        \item Grover's algorithm by itself is not known to provide
+              additional speedups with respect to collision attacks
+              beyond the limit set by the birthday attack. Since this
+              attack already requires CHFs to employ hash lengths twice
+              as long as needed for pre-image resistance, the fact that
+              Grover halves the hash length with respect to pre-image
+              does not pose a practical threat.
+        \item For example, in the case of SHA-256, performing on the
+              order of $2^{128}$ operations to execute a
+              Grover-assisted pre-image attack would still be
+              infeasible in the foreseeable future.
+    \end{itemize}
+    \item \textbf{BHT Algorithm}: Quantum algorithm that combines
+          aspects of the birthday attack with Grover search, affording
+          a theoretical scaling of $O(2^{n/3})$ for finding hash
+          collisions.
+    \begin{itemize}
+        \item This improved scaling is predicated on the existence of
+              quantum random access memory (QRAM), which currently does
+              not exist.
+        \item Without QRAM, the realizable scaling is $O(2^{2n/5})$ and
+              for hash lengths currently in use, this marginal
+              improvement in collision finding relative to the birthday
+              attack does not represent a critical threat.
+    \end{itemize}
+\end{itemize}
+
+
+
+
+
+
 
 % Add more courses as needed...
 
